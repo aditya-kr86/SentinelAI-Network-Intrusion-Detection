@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="SecureNet AI - Enterprise Network Intrusion Detection System">
+    <title>SecureNet AI - Network Intrusion Detection</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <h1>🛡️ SentinelAI ~ Network Intrusion Detection System</h1>
+            </div>
+            <div class="status-bar">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span>System Active</span>
+                </div>
+                <div class="status-badge" style="background: rgba(124, 58, 237, 0.15); border-color: rgba(124, 58, 237, 0.4);">
+                    <span>Dual-Stage ML</span>
+                </div>
+                <div class="status-badge" style="background: rgba(249, 115, 22, 0.15); border-color: rgba(249, 115, 22, 0.4);">
+                    <span>Threshold: <span id="threshold-value">0.37</span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="two-column-layout">
+                <!-- Left: Form -->
+                <div class="form-column">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-icon">📝</span>
+                            <span class="card-title">Network Traffic Analyzer</span>
+                        </div>
+
+                        <!-- Quick Fill Buttons -->
+                        <div class="quick-fill-section">
+                            <div class="quick-fill-label">Quick Fill Test Data:</div>
+                            <div class="quick-fill-grid">
+                                <button type="button" class="fill-btn normal" onclick="fillForm('normal')">
+                                    <span>✅</span> Normal Traffic
+                                </button>
+                                <button type="button" class="fill-btn dos" onclick="fillForm('dos')">
+                                    <span>🔥</span> DOS Attack
+                                </button>
+                                <button type="button" class="fill-btn probe" onclick="fillForm('probe')">
+                                    <span>🔍</span> Probe Attack
+                                </button>
+                                <button type="button" class="fill-btn r2l" onclick="fillForm('r2l')">
+                                    <span>🔓</span> R2L Attack
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-container">
+                            <form id="manual-form" onsubmit="submitManualForm(event)">
+                                <!-- Basic Connection Info -->
+                                <div class="form-section">
+                                    <div class="form-section-title">
+                                        <span>🔌</span> Basic Connection Info
+                                    </div>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="duration">Duration (sec)</label>
+                                            <input type="number" id="duration" name="duration" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="protocol_type">Protocol Type</label>
+                                            <select id="protocol_type" name="protocol_type" required>
+                                                <option value="tcp">TCP</option>
+                                                <option value="udp">UDP</option>
+                                                <option value="icmp">ICMP</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="service">Service</label>
+                                            <select id="service" name="service" required>
+                                                <option value="http">HTTP</option>
+                                                <option value="ftp">FTP</option>
+                                                <option value="smtp">SMTP</option>
+                                                <option value="ssh">SSH</option>
+                                                <option value="telnet">Telnet</option>
+                                                <option value="private">Private</option>
+                                                <option value="domain_u">Domain</option>
+                                                <option value="ftp_data">FTP Data</option>
+                                                <option value="eco_i">ECO_I</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="flag">Connection Flag</label>
+                                            <select id="flag" name="flag" required>
+                                                <option value="SF">SF (Normal)</option>
+                                                <option value="S0">S0 (No Reply)</option>
+                                                <option value="REJ">REJ (Rejected)</option>
+                                                <option value="RSTR">RSTR</option>
+                                                <option value="RSTO">RSTO</option>
+                                                <option value="SH">SH</option>
+                                                <option value="S1">S1</option>
+                                                <option value="S2">S2</option>
+                                                <option value="S3">S3</option>
+                                                <option value="OTH">OTH</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Byte Transfer -->
+                                <div class="form-section">
+                                    <div class="form-section-title">
+                                        <span>📦</span> Byte Transfer
+                                    </div>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="src_bytes">Source Bytes</label>
+                                            <input type="number" id="src_bytes" name="src_bytes" value="181" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_bytes">Destination Bytes</label>
+                                            <input type="number" id="dst_bytes" name="dst_bytes" value="5450" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="wrong_fragment">Wrong Fragments</label>
+                                            <input type="number" id="wrong_fragment" name="wrong_fragment" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="urgent">Urgent Packets</label>
+                                            <input type="number" id="urgent" name="urgent" value="0" min="0" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Content Features -->
+                                <div class="form-section">
+                                    <div class="form-section-title">
+                                        <span>📄</span> Content Features
+                                    </div>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="hot">Hot Indicators</label>
+                                            <input type="number" id="hot" name="hot" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="num_failed_logins">Failed Logins</label>
+                                            <input type="number" id="num_failed_logins" name="num_failed_logins" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="logged_in">Logged In</label>
+                                            <select id="logged_in" name="logged_in" required>
+                                                <option value="1">Yes (1)</option>
+                                                <option value="0">No (0)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="num_compromised">Compromised</label>
+                                            <input type="number" id="num_compromised" name="num_compromised" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="root_shell">Root Shell</label>
+                                            <select id="root_shell" name="root_shell" required>
+                                                <option value="0">No (0)</option>
+                                                <option value="1">Yes (1)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="su_attempted">SU Attempted</label>
+                                            <select id="su_attempted" name="su_attempted" required>
+                                                <option value="0">No (0)</option>
+                                                <option value="1">Yes (1)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="num_root">Root Accesses</label>
+                                            <input type="number" id="num_root" name="num_root" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="num_file_creations">File Creations</label>
+                                            <input type="number" id="num_file_creations" name="num_file_creations" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="num_shells">Shells</label>
+                                            <input type="number" id="num_shells" name="num_shells" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="num_access_files">Access Files</label>
+                                            <input type="number" id="num_access_files" name="num_access_files" value="0" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="num_outbound_cmds">Outbound Cmds</label>
+                                            <input type="number" id="num_outbound_cmds" name="num_outbound_cmds" value="0" min="0" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Login Flags -->
+                                <div class="form-section">
+                                    <div class="form-section-title">
+                                        <span>🔐</span> Login Flags
+                                    </div>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="land">Land Attack</label>
+                                            <select id="land" name="land" required>
+                                                <option value="0">No (0)</option>
+                                                <option value="1">Yes (1)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="is_host_login">Host Login</label>
+                                            <select id="is_host_login" name="is_host_login" required>
+                                                <option value="0">No (0)</option>
+                                                <option value="1">Yes (1)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="is_guest_login">Guest Login</label>
+                                            <select id="is_guest_login" name="is_guest_login" required>
+                                                <option value="0">No (0)</option>
+                                                <option value="1">Yes (1)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Time-based Traffic Features -->
+                                <div class="form-section">
+                                    <div class="form-section-title">
+                                        <span>⏱️</span> Time-based Traffic (2-sec window)
+                                    </div>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="count">Connection Count</label>
+                                            <input type="number" id="count" name="count" value="8" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="srv_count">Service Count</label>
+                                            <input type="number" id="srv_count" name="srv_count" value="8" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="serror_rate">SYN Error Rate</label>
+                                            <input type="number" id="serror_rate" name="serror_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="srv_serror_rate">SYN Err (Srv)</label>
+                                            <input type="number" id="srv_serror_rate" name="srv_serror_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="rerror_rate">REJ Error Rate</label>
+                                            <input type="number" id="rerror_rate" name="rerror_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="srv_rerror_rate">REJ Err (Srv)</label>
+                                            <input type="number" id="srv_rerror_rate" name="srv_rerror_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="same_srv_rate">Same Srv Rate</label>
+                                            <input type="number" id="same_srv_rate" name="same_srv_rate" value="1" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="diff_srv_rate">Diff Srv Rate</label>
+                                            <input type="number" id="diff_srv_rate" name="diff_srv_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="srv_diff_host_rate">Diff Host Rate</label>
+                                            <input type="number" id="srv_diff_host_rate" name="srv_diff_host_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Host-based Traffic Features -->
+                                <div class="form-section">
+                                    <div class="form-section-title">
+                                        <span>🖥️</span> Host-based Traffic (100-conn window)
+                                    </div>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="dst_host_count">Dst Host Count</label>
+                                            <input type="number" id="dst_host_count" name="dst_host_count" value="9" min="0" max="255" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_host_srv_count">Dst Srv Count</label>
+                                            <input type="number" id="dst_host_srv_count" name="dst_host_srv_count" value="9" min="0" max="255" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_host_same_srv_rate">Same Srv Rate</label>
+                                            <input type="number" id="dst_host_same_srv_rate" name="dst_host_same_srv_rate" value="1" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_host_diff_srv_rate">Diff Srv Rate</label>
+                                            <input type="number" id="dst_host_diff_srv_rate" name="dst_host_diff_srv_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_host_same_src_port_rate">Same Port Rate</label>
+                                            <input type="number" id="dst_host_same_src_port_rate" name="dst_host_same_src_port_rate" value="0.11" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_host_srv_diff_host_rate">Diff Host Rate</label>
+                                            <input type="number" id="dst_host_srv_diff_host_rate" name="dst_host_srv_diff_host_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_host_serror_rate">SYN Err Rate</label>
+                                            <input type="number" id="dst_host_serror_rate" name="dst_host_serror_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_host_srv_serror_rate">SYN Err (Srv)</label>
+                                            <input type="number" id="dst_host_srv_serror_rate" name="dst_host_srv_serror_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_host_rerror_rate">REJ Err Rate</label>
+                                            <input type="number" id="dst_host_rerror_rate" name="dst_host_rerror_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dst_host_srv_rerror_rate">REJ Err (Srv)</label>
+                                            <input type="number" id="dst_host_srv_rerror_rate" name="dst_host_srv_rerror_rate" value="0" min="0" max="1" step="0.01" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="submit-btn" id="submit-btn">
+                                    <span>🔍</span> Analyze Traffic
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Results -->
+                <div class="result-column">
+                    <div class="card sticky-card">
+                        <div class="card-header">
+                            <span class="card-icon">📊</span>
+                            <span class="card-title">Analysis Result</span>
+                        </div>
+                        <div id="result-container" class="result-container">
+                            <div class="placeholder">
+                                <span class="placeholder-icon">🔒</span>
+                                <div class="placeholder-text">Ready to Analyze</div>
+                                <div class="placeholder-hint">Click a quick fill button or enter data manually</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

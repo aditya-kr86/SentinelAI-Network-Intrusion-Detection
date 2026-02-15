@@ -1,0 +1,140 @@
+{
+  "training_date": "2026-02-16T00:42:27.271133",
+  "training_duration_seconds": 3.647979,
+  "data_path": "data/Train_data.csv",
+  "train_samples": 20153,
+  "val_samples": 5039,
+  "n_features": 72,
+  "feature_names": [
+    "duration",
+    "protocol_type",
+    "service",
+    "flag",
+    "src_bytes",
+    "dst_bytes",
+    "land",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "root_shell",
+    "su_attempted",
+    "num_root",
+    "num_file_creations",
+    "num_shells",
+    "num_access_files",
+    "num_outbound_cmds",
+    "is_host_login",
+    "is_guest_login",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "srv_diff_host_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate",
+    "byte_ratio",
+    "total_bytes",
+    "byte_diff",
+    "log_src_bytes",
+    "log_dst_bytes",
+    "log_total_bytes",
+    "bytes_per_duration",
+    "srv_ratio",
+    "total_error_rate",
+    "srv_total_error_rate",
+    "service_diversity",
+    "host_srv_diff_ratio",
+    "host_error_rate",
+    "host_srv_error_rate",
+    "dos_indicator",
+    "probe_indicator",
+    "privilege_indicator",
+    "failed_access_indicator",
+    "rejection_indicator",
+    "suspicious_score",
+    "host_srv_density",
+    "rate_variability",
+    "host_srv_rate_diff",
+    "port_concentration",
+    "duration_bytes_interaction",
+    "count_error_interaction",
+    "host_service_interaction",
+    "login_privilege_interaction",
+    "log_duration",
+    "is_instant",
+    "is_long_connection"
+  ],
+  "stage1": {
+    "train_auc": 0.9999989512224027,
+    "val_auc": 0.9998819397956261,
+    "optimal_threshold": "0.37211013",
+    "threshold_metrics": {
+      "threshold": "0.37211013",
+      "recall": 0.9965942954448701,
+      "precision": 0.9982942430703625,
+      "f1": 0.9974435449510013
+    },
+    "confusion_matrix": [
+      [
+        2686,
+        4
+      ],
+      [
+        8,
+        2341
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9970304380103935,
+        "recall": 0.9985130111524163,
+        "f1-score": 0.9977711738484398,
+        "support": 2690.0
+      },
+      "1": {
+        "precision": 0.9982942430703625,
+        "recall": 0.9965942954448701,
+        "f1-score": 0.9974435449510013,
+        "support": 2349.0
+      },
+      "accuracy": 0.9976185751141099,
+      "macro avg": {
+        "precision": 0.997662340540378,
+        "recall": 0.9975536532986432,
+        "f1-score": 0.9976073593997206,
+        "support": 5039.0
+      },
+      "weighted avg": {
+        "precision": 0.9976195783330503,
+        "recall": 0.9976185751141099,
+        "f1-score": 0.9976184450768418,
+        "support": 5039.0
+      }
+    },
+    "false_negative_rate": 0.0034057045551298426,
+    "false_positive_rate": 0.001486988847583643
+  },
+  "stage2": {
+    "train_samples": 9394,
+    "val_samples": 2349,
+    "note": "Using Stage 1 model due to insufficient attack data"
+  },
+  "cv_auc_mean": 0.999933639720666,
+  "cv_auc_std": 7.601591432449992e-05,
+  "optimal_threshold": "0.37211013"
+}

@@ -1,0 +1,52 @@
+# ============================================================================
+# Network Intrusion Detection System - Dependencies
+# ============================================================================
+# Production-ready requirements for ML pipeline and API service
+# ============================================================================
+
+# Core ML Libraries
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0,<3.0.0
+scikit-learn>=1.3.0,<2.0.0
+
+# XGBoost for high-performance gradient boosting
+xgboost>=2.0.0,<3.0.0
+
+# SHAP for model explainability
+shap>=0.43.0,<1.0.0
+
+# FastAPI and server
+fastapi>=0.104.0,<1.0.0
+uvicorn[standard]>=0.24.0,<1.0.0
+pydantic>=2.5.0,<3.0.0
+
+# Model serialization
+joblib>=1.3.0,<2.0.0
+
+# Visualization (for evaluation)
+matplotlib>=3.7.0,<4.0.0
+seaborn>=0.13.0,<1.0.0
+
+# HTTP client (for health checks)
+httpx>=0.25.0,<1.0.0
+
+# Environment variables
+python-dotenv>=1.0.0,<2.0.0
+
+# Logging enhancement
+python-json-logger>=2.0.0,<3.0.0
+
+# Optional: MLflow for experiment tracking
+# Uncomment if using MLflow
+# mlflow>=2.8.0,<3.0.0
+
+# Optional: For notebook support
+# jupyter>=1.0.0
+# ipykernel>=6.0.0
+
+# Development dependencies (comment out for production)
+# pytest>=7.4.0
+# pytest-cov>=4.1.0
+# black>=23.0.0
+# isort>=5.12.0
+# mypy>=1.6.0

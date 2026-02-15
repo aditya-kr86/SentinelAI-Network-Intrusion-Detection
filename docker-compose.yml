@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  securenet-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: securenet-ai
+    ports:
+      - "8000:8000"
+    environment:
+      - MODELS_DIR=/app/models/latest
+      - HOST=0.0.0.0
+      - PORT=8000
+      - LOG_LEVEL=INFO
+    volumes:
+      # Mount models directory for persistence
+      - ./models:/app/models:ro
+      # Mount data directory for training (optional)
+      - ./data:/app/data:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - securenet-network
+    labels:
+      - "com.securenet.description=Network Intrusion Detection System"
+      - "com.securenet.version=1.0.0"
+
+  # Optional: Nginx reverse proxy for production
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: securenet-nginx
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./ssl:/etc/nginx/ssl:ro
+  #   depends_on:
+  #     - securenet-ai
+  #   networks:
+  #     - securenet-network
+
+networks:
+  securenet-network:
+    driver: bridge
+    name: securenet-network
+
+# Optional: Named volumes for data persistence
+# volumes:
+#   model-data:
+#     driver: local
